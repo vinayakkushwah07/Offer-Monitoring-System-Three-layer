@@ -42,9 +42,21 @@ pivoted AS (
         enrollment_date,
         MAX(evaluation_date::DATE)  AS evaluation_date,
         {% for rule in rules %}
-            BOOL_OR(CASE WHEN rule_id = '{{ rule.rule_id }}' THEN meets_condition::BOOLEAN END)
+            COALESCE(
+                BOOL_OR(
+                    CASE WHEN rule_id = '{{ rule.rule_id }}' 
+                        THEN meets_condition::BOOLEAN END
+                ),
+                FALSE
+            )
+
                 AS {{ rule.rule_id }}_met,
-            MAX(CASE WHEN rule_id = '{{ rule.rule_id }}' THEN measured_value::NUMERIC END)
+            MAX(
+                CASE WHEN rule_id = '{{ rule.rule_id }}' THEN measured_value::NUMERIC  
+                ELSE 0
+                END
+                )
+
                 AS {{ rule.rule_id }}_value
             {% if not loop.last %},{% endif %}
         {% endfor %}

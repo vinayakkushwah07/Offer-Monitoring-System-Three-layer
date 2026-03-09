@@ -10,13 +10,13 @@
 SELECT 
     e.customer_id,
     e.offer_id,
-    '{{rule_id}}'           AS rule_id,
+    '{{rule_id}}' AS rule_id,
     e.enrollment_date,
     @end_date               AS evaluation_date,
     MIN(b.balance)          AS measured_value,
     CASE 
         WHEN MIN(b.balance) {{operator}} {{threshold}} THEN TRUE ELSE FALSE
-    END                     AS meets_condition
+    END   AS meets_condition
 FROM 
     {{source_layer}}.offer_enrollments e
 JOIN 
