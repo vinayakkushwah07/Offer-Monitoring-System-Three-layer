@@ -1,0 +1,47 @@
+offer_config:
+  offer_id: new_account_bonus_2025
+
+
+  offer_start_date: "2026-01-01"
+  offer_end_date: "2026-09-03"
+  monitoring_end_date: "2026-09-30"
+
+  monitoring_rules:
+    - rule_id: min_balance_rule
+      rule_type: MinimumBalanceMonitoring
+      rule_parameters:
+        account_types:
+          - CHECKING
+        operator: ">="
+        threshold: 5000.00
+        monitoring_period_days: 50
+
+    - rule_id: debit_card_rule
+      rule_type: NumberOfTransactionsMonitoring
+      rule_parameters:
+        transaction_codes:
+          - DEBIT_CARD
+          - DEBIT_POS
+        operator: ">="
+        threshold: 8
+        monitoring_period_days: 40
+
+    - rule_id: offer_enabled
+      rule_type: checksIfOfferIsStillEnabled
+      rule_parameters:
+        is_enabled : 
+          - 'True'
+          - 'TRUE'
+          - 'true'
+        
+
+  qualification_condition:
+    operator: AND
+    conditions:
+      - rule_id: min_balance_rule
+      - rule_id: debit_card_rule
+      - rule_id: offer_enabled
+
+  reward:
+    type: CASH
+    amount: 200.00
